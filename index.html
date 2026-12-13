@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <title>Hero Remote</title>
+    <style>
+      html, body {
+        margin: 0;
+        background: #101114;
+        color-scheme: dark;
+      }
+
+      #startup {
+        --startup-logo-x: 50%;
+        --startup-logo-y: 50%;
+        --startup-logo-size: min(96px, 27vh);
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        overflow: auto;
+        background: #101114;
+        color: #f4f4f5;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+      }
+
+      .startup-logo {
+        position: absolute;
+        left: var(--startup-logo-x);
+        top: var(--startup-logo-y);
+        width: var(--startup-logo-size);
+        height: auto;
+        transform: translate(-50%, -50%);
+      }
+
+      .startup-copy {
+        position: absolute;
+        left: var(--startup-logo-x);
+        top: calc(var(--startup-logo-y) + var(--startup-logo-size) / 2 + 4px);
+        width: min(calc(100% - 40px), 28rem);
+        padding-bottom: var(--layout-bottom, 12px);
+        transform: translateX(-50%);
+      }
+
+      #startup p { margin: 0; }
+
+      .startup-title {
+        font-size: clamp(1.85rem, 7vw, 2.65rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+      }
+
+      #startup .startup-edition {
+        margin-top: 8px;
+        font-size: 0.73rem;
+        font-weight: 650;
+        letter-spacing: 0.19em;
+      }
+
+      #startup .startup-tagline {
+        margin-top: 12px;
+        font-size: 0.9rem;
+      }
+
+      .startup-edition, .startup-tagline, .startup-footer {
+        color: #9699a2;
+      }
+
+      #startup .startup-footer {
+        display: grid;
+        gap: 6px;
+        padding: 14px 0 0;
+        font-size: 0.75rem;
+      }
+
+      @media (max-height: 420px) {
+        .startup-title { font-size: 1.2rem; }
+        #startup .startup-edition { margin-top: 3px; font-size: 0.66rem; }
+        #startup .startup-tagline { margin-top: 3px; font-size: 0.77rem; }
+        #startup .startup-footer { gap: 0; padding-top: 3px; font-size: 0.68rem; }
+      }
+
+      #startup.startup-exit {
+        animation: startup-fade 200ms ease-out both;
+      }
+
+      @keyframes startup-fade {
+        to { opacity: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #startup.startup-exit { display: none; animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="startup" aria-label="Hero Remote Graphite Edition">
+      <img class="startup-logo" src="/src/brand.svg" width="96" height="96" alt="" />
+      <div class="startup-copy">
+        <p class="startup-title">Hero Remote</p>
+        <p class="startup-edition">GRAPHITE EDITION</p>
+        <p class="startup-tagline">Your TV. Your control.</p>
+        <footer class="startup-footer">
+          <p>No ads. No accounts. No servers.</p>
+          <p>Designed &amp; engineered by BjjHero.</p>
+          <p>bjjhero.dev</p>
+        </footer>
+      </div>
+    </section>
+    <main id="app" inert></main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

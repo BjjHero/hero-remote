@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Mi Remote's 24-unit brand SVG, centered inside the adaptive icon safe zone. -->
+    <group
+        android:scaleX="2.9"
+        android:scaleY="2.9"
+        android:translateX="19.2"
+        android:translateY="19.2">
+        <path
+            android:fillColor="@android:color/transparent"
+            android:strokeColor="#FF8A3D"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M9.5,2.5 H14.5 A4,4 0,0 1 18.5,6.5 V17.5 A4,4 0,0 1 14.5,21.5 H9.5 A4,4 0,0 1 5.5,17.5 V6.5 A4,4 0,0 1 9.5,2.5 Z M15,9 A3,3 0,1 0 9,9 A3,3 0,1 0 15,9 Z M9,15 h0.01 M15,15 h0.01 M9,18 h0.01 M15,18 h0.01" />
+    </group>
+</vector>

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.gradle/
+.kotlin/
+test-results/
+
+# Android
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private development context
+AGENT.local.md
+
+# Private agent context
+AGENT.md

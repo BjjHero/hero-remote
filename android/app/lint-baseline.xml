@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.13.2" type="baseline">
+    <!--Existing NSD SDK extension checks. The runtime guards use a cached extension version.-->
+    <issue id="NewApi" message="Call requires version 7 of the T Extensions SDK (current min is 0): `trackService`">
+        <location file="src/main/java/com/miremote/app/remote/NsdTvDiscovery.kt" line="75" column="38" />
+    </issue>
+    <issue id="NewApi" message="Call requires version 3 of the T Extensions SDK (current min is 0): `android.net.nsd.NsdManager#discoverServices`">
+        <location file="src/main/java/com/miremote/app/remote/NsdTvDiscovery.kt" line="113" column="42" />
+    </issue>
+    <issue id="WrongConstant" message="Must be one of: VERSION_CODES.R, VERSION_CODES.S, VERSION_CODES.TIRAMISU, VERSION_CODES.UPSIDE_DOWN_CAKE, VERSION_CODES.VANILLA_ICE_CREAM, SdkExtensions.AD_SERVICES">
+        <location file="src/main/java/com/miremote/app/remote/NsdTvDiscovery.kt" line="25" column="97" />
+    </issue>
+</issues>

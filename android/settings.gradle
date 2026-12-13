@@ -1,0 +1,21 @@
+pluginManagement {
+    buildscript {
+        repositories {
+            mavenCentral()
+            maven {
+                url = uri('https://storage.googleapis.com/r8-releases/raw')
+                content { includeModule('com.android.tools', 'r8') }
+            }
+        }
+        dependencies {
+            // Kotlin 2.4 class files require D8/R8 9.1.29 or later.
+            classpath 'com.android.tools:r8:9.1.29'
+        }
+    }
+}
+
+include ':app'
+include ':capacitor-cordova-android-plugins'
+project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
+
+apply from: 'capacitor.settings.gradle'

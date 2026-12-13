@@ -1,0 +1,41 @@
+{
+  "name": "hero-remote",
+  "version": "1.0.0",
+  "description": "Privacy-first local Android TV remote",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:packaged-web": "playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:watch": "vitest",
+    "android:sync": "cap sync android",
+    "android:build": "npm run build && cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "keywords": [],
+  "author": {
+    "name": "BjjHero",
+    "url": "https://bjjhero.dev"
+  },
+  "homepage": "https://bjjhero.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BjjHero/hero-remote.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/haptics": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@playwright/test": "1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

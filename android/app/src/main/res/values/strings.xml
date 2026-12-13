@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hero Remote</string>
+    <string name="title_activity_main">Hero Remote</string>
+    <string name="package_name">com.miremote.app</string>
+    <string name="custom_url_scheme">com.miremote.app</string>
+</resources>
