@@ -25,7 +25,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            'platforms;android-36' 'build-tools;36.0.0'
       - name: Verify Gradle wrapper
         run: echo 'ad16bca46cb71bb5887c546860d93992aeee35c1fdaf4a242b0a612375d937e0  android/gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
       - name: Build and test TypeScript
