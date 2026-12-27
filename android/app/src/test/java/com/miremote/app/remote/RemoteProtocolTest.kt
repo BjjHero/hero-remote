@@ -19,6 +19,95 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 class RemoteProtocolTest {
+    @Test fun textInsertionUsesFocusedAppAndLatestField() {
+        val incoming = ByteArrayOutputStream()
+        val stream = ProtoFrames(byteArrayOf().inputStream(), incoming)
+        stream.write(proto { bytes(20, proto {
+            bytes(1, proto { integer(1, 5) })
+            bytes(2, proto { integer(1, 7) })
+        }) })
+        stream.write(proto { bytes(22, proto { bytes(2, proto { integer(1, 9) }) }) })
+        val output = ByteArrayOutputStream()
+        val session = RemoteSession(ProtoFrames((hex("050a0308ff07021200") + incoming.toByteArray()).inputStream(), output))
+        repeat(4) { session.readMessage() }
+        output.reset()
+        val text = "Café 42 @Home!"
+        session.insertText(text)
+        session.typeSearchCharacter(8.toChar())
+        session.typeSearchCharacter(10.toChar())
+        val frames = ProtoFrames(output.toByteArray().inputStream(), ByteArrayOutputStream())
+        val batch = ProtoFields(frames.read().bytes(21)!!)
+        assertEquals(5L, batch.integer(1))
+        assertEquals(9L, batch.integer(2))
+        val edit = ProtoFields(batch.bytes(3)!!)
+        assertEquals(1L, edit.integer(1))
+        val field = ProtoFields(edit.bytes(2)!!)
+        assertEquals(text.length.toLong(), field.integer(1))
+        assertEquals(text.length.toLong(), field.integer(2))
+        assertEquals(text, field.bytes(3)!!.decodeToString())
+        assertEquals(67L, ProtoFields(frames.read().bytes(10)!!).integer(1))
+        assertEquals(66L, ProtoFields(frames.read().bytes(10)!!).integer(1))
+    }
+
+    @Test fun unsupportedTextModeSendsNothing() {
+        val output = ByteArrayOutputStream()
+        val session = RemoteSession(ProtoFrames(hex("040a020803021200").inputStream(), output))
+        repeat(2) { session.readMessage() }
+        output.reset()
+        assertEquals("NO_IME", assertThrows(TvRemoteException::class.java) { session.insertText("test") }.code)
+        assertEquals(0, output.size())
+    }
+
+    @Test fun youtubeSearchUsesOneEncodedQueryAndSupportsFocusedTyping() {
+        val output = ByteArrayOutputStream()
+        val session = RemoteSession(ProtoFrames(hex("050a0308ff07021200").inputStream(), output))
+        session.readMessage()
+        session.readMessage()
+        output.reset()
+        assertThrows(TvRemoteException::class.java) { session.launchYouTube("  ") }
+        session.launchYouTube("A+B & café?")
+        session.typeSearchCharacter('z')
+        val frames = ProtoFrames(output.toByteArray().inputStream(), ByteArrayOutputStream())
+        assertEquals("https://www.youtube.com/results?search_query=A%2BB%20%26%20caf%C3%A9%3F",
+            ProtoFields(frames.read().bytes(90)!!).bytes(1)!!.decodeToString())
+        assertEquals(54L, ProtoFields(frames.read().bytes(10)!!).integer(1))
+    }
+
+    @Test fun longSeekPressAndRelease() {
+        val out = ByteArrayOutputStream()
+        val session = RemoteSession(ProtoFrames(InputStream.nullInputStream(), out))
+        for (forward in listOf(true, false)) {
+            session.seek(forward, true)
+            session.seek(forward, false)
+        }
+        val frames = ProtoFrames(out.toByteArray().inputStream(), ByteArrayOutputStream())
+        for (key in listOf(90L, 89L)) for (direction in listOf(1L, 2L)) {
+            val command = ProtoFields(frames.read().bytes(10)!!)
+            assertEquals(key, command.integer(1))
+            assertEquals(direction, command.integer(2))
+        }
+    }
+
+    @Test fun youtubeLinkAndPairingNavigationPreserveWebPressIds() {
+        val output = ByteArrayOutputStream()
+        val session = RemoteSession(ProtoFrames(hex("050a0308ff07021200").inputStream(), output))
+        session.readMessage()
+        session.readMessage()
+        output.reset()
+        session.sendKey(RemoteKey.RIGHT, 1)
+        session.sendNavigation(RemoteKey.OK)
+        session.sendKey(RemoteKey.LEFT, 2)
+        session.launchYouTube()
+        val frames = ProtoFrames(output.toByteArray().inputStream(), ByteArrayOutputStream())
+        for (key in listOf(RemoteKey.RIGHT, RemoteKey.OK, RemoteKey.LEFT))
+            assertEquals(key.code.toLong(), ProtoFields(frames.read().bytes(10)!!).integer(1))
+        assertEquals("https://www.youtube.com", ProtoFields(frames.read().bytes(90)!!).bytes(1)!!.decodeToString())
+        val unsupported = RemoteSession(ProtoFrames(hex("040a020803021200").inputStream(), output))
+        unsupported.readMessage()
+        unsupported.readMessage()
+        assertThrows(TvRemoteException::class.java) { unsupported.launchYouTube() }
+    }
+
     @Test
     fun derivesProofFromUnsignedRsaValuesAndPreservesZeroInNonce() {
         val client = rsaKey("8001", "10001")
@@ -104,8 +193,8 @@ class RemoteProtocolTest {
 
         assertArrayEquals(
             hex(
-                "1d0a1b0863121718012201312a0961747672656d6f74653205312e302e30" +
-                    "0412020863044a02082a06520408031003044a02082b"
+                "1e0a1c08e704121718012201312a0961747672656d6f74653205312e302e30" +
+                    "05120308e704044a02082a06520408031003044a02082b"
             ),
             outgoing.toByteArray(),
         )

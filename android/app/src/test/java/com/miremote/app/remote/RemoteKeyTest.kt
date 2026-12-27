@@ -13,6 +13,7 @@ class RemoteKeyTest {
     fun encodesEveryControlAsOneShortPress() {
         val expectedKeyCodes = mapOf(
             RemoteKey.POWER to "1a",
+            RemoteKey.SLEEP to "df01",
             RemoteKey.UP to "13",
             RemoteKey.DOWN to "14",
             RemoteKey.LEFT to "15",

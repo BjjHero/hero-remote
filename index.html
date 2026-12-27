@@ -81,7 +81,12 @@
         .startup-title { font-size: 1.2rem; }
         #startup .startup-edition { margin-top: 3px; font-size: 0.66rem; }
         #startup .startup-tagline { margin-top: 3px; font-size: 0.77rem; }
-        #startup .startup-footer { gap: 0; padding-top: 3px; font-size: 0.68rem; }
+        #startup .startup-footer { gap: 0; padding-top: 3px; font-size: 0.68rem; line-height: 1.1; }
+      }
+
+      @media (max-height: 300px) and (min-width: 480px) {
+        #startup .startup-footer { grid-template-columns: 1fr 1fr; row-gap: 2px; }
+        #startup .startup-footer p:last-child { grid-column: 1 / -1; }
       }
 
       #startup.startup-exit {

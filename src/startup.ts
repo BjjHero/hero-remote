@@ -1,4 +1,5 @@
-const MIN_VISIBLE_MS = 2_000;
+export const SPLASH_MS = 1_500;
+const FADE_MS = 200;
 const NATIVE_HANDOFF_TIMEOUT_MS = 6_000;
 const FADE_TIMEOUT_MS = 300;
 const STARTUP_VISIBLE = 'mi-remote-startup-visible';
@@ -12,7 +13,8 @@ export function startSplash(app: HTMLElement, isNative: boolean) {
   const overlay = splash;
   const supportsInert = 'inert' in HTMLElement.prototype;
   let presented = false;
-  let remaining = MIN_VISIBLE_MS;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let remaining = SPLASH_MS - (reduced ? 0 : FADE_MS);
   let visibleSince: number | undefined;
   let frame = 0;
   let timer = 0;
@@ -31,6 +33,7 @@ export function startSplash(app: HTMLElement, isNative: boolean) {
   function remove() {
     clearTimeout(fadeTimer);
     overlay.remove();
+    window.dispatchEvent(new Event("hero-splash-ended"));
     app.removeAttribute('inert');
     if (!supportsInert) {
       app.removeAttribute('aria-hidden');
@@ -41,7 +44,7 @@ export function startSplash(app: HTMLElement, isNative: boolean) {
   function dismiss() {
     document.removeEventListener('visibilitychange', visibilityChanged);
     window.removeEventListener(STARTUP_VISIBLE, presentedOnScreen);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduced) {
       remove();
       return;
     }

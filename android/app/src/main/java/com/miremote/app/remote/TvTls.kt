@@ -62,6 +62,8 @@ internal class TvTls(context: Context) {
         return open(address, TvTrust(null), transport, timer, pairing = true)
     }
 
+    fun forget(host: String) = pinFile(host).delete()
+
     fun hasSavedTv(host: String): Boolean = readPin(host)?.size == 32
 
     fun openRemote(
@@ -123,6 +125,7 @@ internal class TvTls(context: Context) {
             )
         }) { transport.tcp.connect(address, 4_000) }
         if (BuildConfig.DEBUG && !pairing) Log.i(REMOTE_LOG_TAG, "TCP port 6466 connected. Starting pinned TLS.")
+        if (!pairing) transport.tcp.tcpNoDelay = true
         val socket = transport.wrap(context.socketFactory, address)
         socket.enabledProtocols = socket.supportedProtocols.filter { it in listOf("TLSv1.2", "TLSv1.3") }.toTypedArray()
         socket.soTimeout = 8_000

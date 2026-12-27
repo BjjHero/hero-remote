@@ -28,9 +28,9 @@ internal class RemoteConnectionLifecycle {
             return true
         }
 
-        fun nextRetryDelaySeconds(): Long {
-            val delay = retryDelaySeconds
-            retryDelaySeconds = (delay * 2).coerceAtMost(15L)
+        fun nextRetryDelaySeconds(cap: Long = 15): Long {
+            val delay = retryDelaySeconds.coerceAtMost(cap)
+            retryDelaySeconds = (delay * 2).coerceAtMost(cap)
             return delay
         }
 

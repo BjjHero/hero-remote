@@ -1,17 +1,10 @@
 # Hero Remote roadmap
 
-| Version | Scope |
+| Milestone | Status |
 | --- | --- |
-| 1.0 · Graphite Edition | Feature-frozen Android release with local TV discovery, pairing, and remote controls. |
-| 1.1 | Quick controls in a lock-screen notification. |
-| 1.2 | Interactive home-screen remote widget. |
-| 1.3 | Investigate native lock-screen widgets. |
-| 1.4 | Privacy-first voice controls. |
-| 1.5 | Investigate Bluetooth remote compatibility. |
-| 2.0 | Investigate iOS compatibility. |
-
-Splash screen refinements are deferred beyond 1.0. Develop future features on separate branches after preserving a stable release checkpoint.
-
-## Voice control design goals
-
-Use push-to-talk with explicit microphone permission. Prefer offline speech recognition and map spoken commands to the existing remote commands. Investigate Android TV voice search separately. The design excludes continuous listening, retention of audio recordings, and mandatory cloud services. Include Honor 8X and Honor 400 Lite devices in compatibility testing when available.
+| 1.0.0 · Graphite Edition | Stable Wi-Fi release |
+| 2.7.5 · Hero Remote BT | Android pre-release with Bluetooth, automatic fallback, voice, keyboard, touchpad, widget, saved TVs and sleep timer |
+| Hardware validation | Test the [72-hour recovery and battery plan](RELIABILITY-2.7.md) on real phones and TV sticks. Check pairing cancellation and the behavior of each saved TV. |
+| Production release | Complete device testing and signing checks in the [release guide](RELEASE.md). |
+| Installed TV apps | Automatic app discovery remains deferred. Current shortcuts replay user-taught steps. |
+| iOS | Deferred. |

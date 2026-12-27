@@ -15,8 +15,8 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public class AppLaunchTest {
     @Test
-    public void usesProductionApplicationId() {
-        assertEquals("com.miremote.app",
+    public void usesExpectedApplicationId() {
+        assertEquals(BuildConfig.DEBUG ? "com.miremote.app.bluetoothpreview" : "com.miremote.app",
             InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageName());
     }
 

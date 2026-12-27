@@ -29,4 +29,5 @@ internal enum class RemoteKey(val code: Int) {
     DIGIT_7(KeyEvent.KEYCODE_7),
     DIGIT_8(KeyEvent.KEYCODE_8),
     DIGIT_9(KeyEvent.KEYCODE_9),
+    SLEEP(KeyEvent.KEYCODE_SLEEP),
 }

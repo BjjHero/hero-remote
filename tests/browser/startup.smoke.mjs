@@ -148,7 +148,8 @@ for (const [width, height] of [[280, 550], [360, 720], [390, 844], [430, 932], [
     assert.ok((await startup.locator('footer').boundingBox()).y + (await startup.locator('footer').boundingBox()).height <= height);
     if (width === 390) {
       await page.evaluate(() => window.mock.setState({ state: 'reconnecting', host: '192.0.2.10', message: 'TV not ready yet' }));
-      await visible(page, 'failure');
+      await visible(page, 'result');
+      assert.equal(await page.getAttribute('#connection-result', 'data-outcome'), 'error');
       assert.equal(await startup.isVisible(), true);
       await page.evaluate(() => window.mock.setState({ state: 'connecting', host: '192.0.2.10' }));
     }
@@ -160,7 +161,7 @@ for (const [width, height] of [[280, 550], [360, 720], [390, 844], [430, 932], [
       exit: window.mock.removedAt - window.mock.fadeAt,
     }));
     assert.equal(timing.duration, '0.2s');
-    assert.ok(timing.visible >= 2000, JSON.stringify(timing));
+    assert.ok(timing.visible >= 1300 && timing.visible < 1950, JSON.stringify(timing));
     assert.ok(timing.exit >= 175, JSON.stringify(timing));
     assert.equal(await page.locator('#app').getAttribute('inert'), null);
     assert.equal(await page.locator('[data-screen="remote"]').isVisible(), false);
@@ -196,7 +197,7 @@ for (const [mode, expected] of [['fresh', 'disconnected'], ['connected', 'remote
     await visible(page, expected);
     if (mode !== 'web') {
       assert.equal(await page.evaluate(() => window.mock.startupExitDuration), null);
-      assert.ok(await page.evaluate(() => window.mock.removedAt - window.mock.presentedAt >= 2000));
+      assert.ok(await page.evaluate(() => window.mock.removedAt - window.mock.presentedAt >= 1500 && window.mock.removedAt - window.mock.presentedAt < 2000));
       assert.deepEqual(await called(page, 'connectRemote'), []);
     }
     assert.deepEqual(errors, []);

@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:layoutDirection="ltr" android:gravity="center_vertical"
+    android:background="@drawable/pad_background" android:paddingHorizontal="6dp">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="120dp"
+        android:orientation="vertical" android:background="@drawable/pad_media">
+        <ImageButton android:id="@+id/quick_play" android:contentDescription="Play or pause"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_quick_play" />
+        <ImageButton android:id="@+id/quick_mute" android:contentDescription="Mute or unmute"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_quick_mute" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="144dp" android:layout_height="144dp"
+        android:layout_marginLeft="6dp" android:layout_marginRight="6dp"
+        android:background="@drawable/pad_circle">
+        <ImageButton android:id="@+id/pad_up" android:contentDescription="Up"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="top|center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_pad_up" />
+        <ImageButton android:id="@+id/pad_down" android:contentDescription="Down"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="bottom|center_horizontal" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_pad_down" />
+        <ImageButton android:id="@+id/pad_left" android:contentDescription="Left"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="left|center_vertical" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_pad_left" />
+        <ImageButton android:id="@+id/pad_right" android:contentDescription="Right"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="right|center_vertical" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_pad_right" />
+        <TextView android:id="@+id/pad_ok" android:text="OK" android:textSize="16sp"
+            android:layout_width="48dp" android:layout_height="48dp" android:gravity="center"
+            android:layout_gravity="center" android:textStyle="bold" android:textColor="#101114"
+            android:background="@drawable/pad_ok" android:clickable="true" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="120dp"
+        android:orientation="vertical" android:background="@drawable/pad_volume">
+        <ImageButton android:id="@+id/quick_up" android:contentDescription="Volume up"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_quick_up" />
+        <ImageButton android:id="@+id/quick_down" android:contentDescription="Volume down"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_quick_down" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,6 +1,6 @@
 # Hero Remote architecture
 
-Hero Remote packages a vanilla TypeScript, HTML, and CSS interface in an Android WebView. Capacitor connects that interface to Kotlin and Java on the phone. All TV traffic goes directly over the local network.
+Hero Remote packages a vanilla TypeScript, HTML, and CSS interface in an Android WebView. Capacitor connects that interface to Kotlin and Java on the phone. The phone controls a TV over the local network or through the Android Bluetooth HID Device profile.
 
 ```text
 TypeScript UI → Capacitor Remote bridge → Kotlin discovery, pairing, and control → Android TV
@@ -21,9 +21,18 @@ TypeScript UI → Capacitor Remote bridge → Kotlin discovery, pairing, and con
 | Pair | TCP 6467, TLS and Polo v2 | The app requests a six-character hexadecimal code. The phone derives a proof using the displayed code and the TLS peers' RSA public keys. It saves the TV's public-key pin after the TV acknowledges the proof. |
 | Control | TCP 6466, pinned TLS and Android TV Remote v2 | The app offers its Keystore client certificate, verifies the saved TV key, and negotiates features. It enables controls after the TV activates the session, answers keepalives, and sends one short key press per accepted action. |
 
-Both TCP stages use length-delimited Protobuf frames. The native codec implements the fields needed by this app and limits frames to 64 KiB. Commands carry a session ID and increasing press IDs. A failed command is never replayed during reconnection. The retry delay increases from one second to a maximum of 15 seconds between attempts. A manual disconnect stops retries and suppresses startup auto-connect until the next successful connection or pairing. Pairing survives a routine restart. See [third-party notices](../THIRD_PARTY_NOTICES.md) for protocol sources.
+Both TCP stages use length-delimited Protobuf frames. The native codec implements the fields needed by this app and limits frames to 64 KiB. Commands carry a session ID and increasing press IDs. A failed command is never replayed during reconnection. Retry timing depends on the selected power mode. See the [recovery timings](RELIABILITY-2.7.md). A manual disconnect stops retries and suppresses startup auto-connect until the next successful connection or pairing. Pairing survives a routine restart. See [third-party notices](../THIRD_PARTY_NOTICES.md) for protocol sources.
+
+## Bluetooth and fallback
+
+The Bluetooth service sends keyboard and consumer control reports. Android manages bonding. The app stores linked device addresses in Android preferences. A saved-TV reconnect directly requests the bonded TV. A session change stops outstanding gestures and cancels the sleep timer. The home-screen widget checks the active session before sending keys.
+
+Fallback is a per-TV preference. When enabled, a failed Bluetooth restore can try the same TV over Wi-Fi. Wi-Fi failures can start Bluetooth recovery while the remote is open. Switching to Wi-Fi keeps the preference. See [TV profiles](../src/tvs.ts) and [native links](../android/app/src/main/java/com/miremote/app/remote/TvLinks.kt).
 
 ## Security and privacy
+
+- **Voice and text.** Speech recognition uses Android services. The selected provider may send audio online. The keyboard reads plain text from the clipboard on request. Check the active TV field before sending text.
+- **Local settings.** TV names, preferred connections, shortcuts and appearance settings persist on the phone.
 
 - **Initial trust.** The user verifies the code on the intended TV. The initial TLS pairing socket accepts an RSA TV certificate before code verification. Control sockets require the matching saved public-key pin. The app uses TLS 1.2 or 1.3 as supported by the platform. A changed TV key requires explicit pairing again.
 - **Pairing data.** Android Keystore holds the app's RSA private key. The app saves SHA-256 TV public-key pins in Android's backup-excluded app directory, keyed by TV address. Pairing codes are transient.

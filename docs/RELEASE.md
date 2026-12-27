@@ -1,5 +1,24 @@
 # Hero Remote release guide
 
+## Verify Hero Remote BT 2.7.5
+
+[Download the pre-release](https://github.com/BjjHero/hero-remote/releases/tag/v2.7.5) and its checksum. This debug-signed APK uses a separate application ID from the production app. Existing Hero Remote BT users with the same signing certificate can update in place. Android displays the build version below.
+
+| APK property | Expected value |
+| --- | --- |
+| Label | Hero Remote BT |
+| Application ID | `com.miremote.app.bluetoothpreview` |
+| Version | `1.0.0-remote-2.7.5` (code `2`) |
+| Signing certificate SHA-256 | `80b5e698e3cfef5a77e8cf7d4e565f75e4bda3774208342750cd54429e7c41fa` |
+| APK SHA-256 | `cc32727cabf968232041f0f4c39bee0c60951c1fc1773d788d10295189786142` |
+
+```sh
+sha256sum --check Hero-Remote-2.7.5.apk.sha256
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs Hero-Remote-2.7.5.apk
+```
+
+The accompanying license archive contains the project license, notices and third-party license texts. The [hardware checklist](RELIABILITY-2.7.md) tracks remaining validation.
+
 ## Verify Hero Remote 1.0.0
 
 The production-signed Graphite Edition APK was installed and validated on physical hardware. The release assets are `hero-remote-v1.0.0.apk`, `hero-remote-v1.0.0.apk.sha256`, and `hero-remote-v1.0.0-licenses.zip`. [GitHub release](https://github.com/BjjHero/hero-remote/releases/tag/v1.0.0)

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Hero Remote 1.0.0 is the supported version.
+Hero Remote 1.0.0 is the supported stable version. Hero Remote BT 2.7.5 is a debug-signed pre-release for testing. Include the build name when reporting issues.
 
 ## Report a vulnerability
 

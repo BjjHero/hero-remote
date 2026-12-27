@@ -1,6 +1,6 @@
 {
   "name": "hero-remote",
-  "version": "1.0.0",
+  "version": "2.7.5",
   "description": "Privacy-first local Android TV remote",
   "main": "index.js",
   "scripts": {

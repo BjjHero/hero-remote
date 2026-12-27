@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.5 · Hero Remote BT pre-release
+
+- Added phone-initiated Bluetooth pairing, saved-TV reconnect and two-way automatic fallback. New TVs default to On. Wi-Fi switching now preserves the saved setting.
+- Added a home-screen widget, phone volume controls, touchpad, keyboard, voice commands, learned app shortcuts and sleep timer.
+- Added TV profiles, appearance and haptic preferences, connection diagnostics and power modes.
+- Restored direct Bluetooth reconnect for paired TVs. Main-screen warnings now fade out on tap without shifting the remote.
+- Distributed the debug-signed BT package separately from the stable 1.0.0 APK. See the [release guide](docs/RELEASE.md).
+
 ## 1.0.0 · Graphite Edition
 
 - Documented the public Hero Remote identity, build and release process, privacy and security model, and device compatibility.

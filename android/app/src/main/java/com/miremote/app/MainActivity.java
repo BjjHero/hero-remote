@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.KeyEvent;
+import com.getcapacitor.PluginHandle;
 import android.webkit.WebView;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.splashscreen.SplashScreenViewProvider;
@@ -47,6 +49,7 @@ public class MainActivity extends BridgeActivity {
             }
         });
         registerPlugin(RemotePlugin.class);
+        registerPlugin(VoicePlugin.class);
         // Register after auto-discovered plugins to supply the Android Haptics override.
         initialPlugins.add(TouchHapticsPlugin.class);
         super.onCreate(savedInstanceState);
@@ -65,6 +68,18 @@ public class MainActivity extends BridgeActivity {
             if (pageCommitted) beginStartupHandoff(webView);
         });
         if (!startupReleased) startupHandler.postDelayed(startupTimeout, STARTUP_HANDOFF_TIMEOUT_MS);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        if ((code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)
+                && hasWindowFocus() && getBridge() != null) {
+            PluginHandle handle = getBridge().getPlugin("Remote");
+            if (handle != null && handle.getInstance() instanceof RemotePlugin
+                    && ((RemotePlugin) handle.getInstance()).dispatchVolumeKey(event)) return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     private void prepareStartupHandoff(WebView webView) {
