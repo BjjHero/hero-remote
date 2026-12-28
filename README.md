@@ -2,24 +2,32 @@
 
 **Your TV. Your control.**
 
-Hero Remote is an independent, unofficial Android TV remote for Android phones. It connects directly to your TV over Wi-Fi or Bluetooth and is unaffiliated with Xiaomi or Google.
+Turn your Android phone into a remote for Android TV or Google TV. If Wi-Fi drops, a paired Mi TV Stick can stay within reach over Bluetooth. You can use the remote to change the stick’s network settings.
 
-**No ads. No accounts. No servers.**
+**[Download Hero Remote BT 2.7.5 for Android ↓](https://github.com/BjjHero/hero-remote/releases/download/v2.7.5/Hero-Remote-2.7.5.apk)** · [Release notes](https://github.com/BjjHero/hero-remote/releases/tag/v2.7.5) · [SHA-256](https://github.com/BjjHero/hero-remote/releases/download/v2.7.5/Hero-Remote-2.7.5.apk.sha256)
 
-## Choose your Android build
+**Pre-release.** This debug-signed APK updates matching Hero Remote BT installations. It installs alongside the [stable Wi-Fi edition 1.0.0](https://github.com/BjjHero/hero-remote/releases/tag/v1.0.0). The two apps keep separate pairings.
 
-| Build | Install |
-| --- | --- |
-| [Hero Remote BT 2.7.5 · pre-release](https://github.com/BjjHero/hero-remote/releases/tag/v2.7.5) | Download **Hero-Remote-2.7.5.apk** for Wi-Fi and Bluetooth. This debug-signed test build updates matching Hero Remote BT installations. |
-| [Hero Remote 1.0.0 · stable](https://github.com/BjjHero/hero-remote/releases/tag/v1.0.0) | Choose the production-signed Wi-Fi edition for the stable channel. |
+[Setup](#connect-over-wi-fi-and-bluetooth) · [Compatibility](#compatibility) · [Verify the APK](docs/RELEASE.md) · [2.8 testing plan](docs/ROADMAP.md) · [Project story](https://bjjhero.dev/projects/hero-remote.html)
 
-The apps install side by side and store pairings separately. [Verify your download](docs/RELEASE.md) · [Mi TV Stick test guide](docs/RELIABILITY-2.7.md) · [BjjHero portfolio](https://bjjhero.dev)
+## Your remote, two ways to connect
 
-| Remote | Touchpad | Connection & battery |
+- **Keep control during an outage.** Pair both ways once, choose a preferred connection for each TV and let automatic fallback try the other one. New TVs default to On. Existing Off settings stay off.
+- **Navigate and search.** Hold OK for the touchpad, use your phone’s volume buttons, type with the keyboard or hold YouTube for voice search. Direct YouTube launch requires Wi-Fi.
+- **Make it yours.** Save multiple TVs, teach app shortcuts, change the button layout and haptics, add a home-screen widget and set a sleep timer.
+- **Check the connection.** Inspect session status or choose Performance, Balanced or Battery saver. Tap a warning to dismiss it without moving the controls.
+
+No ads, accounts or project-operated servers. Optional voice input uses your Android speech provider, which may process audio online.
+
+| Remote | Touchpad | TV keyboard |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/275-remote.png" width="224" alt="Hero Remote on Wi-Fi"> | <img src="assets/screenshots/275-touchpad.png" width="224" alt="Touchpad over Bluetooth"> | <img src="assets/screenshots/275-diagnostics.png" width="224" alt="Balanced power mode and connection snapshot"> |
+| <img src="assets/screenshots/275-remote.png" width="224" alt="Hero Remote on Wi-Fi"> | <img src="assets/screenshots/275-touchpad.png" width="224" alt="Touchpad over Bluetooth"> | <img src="assets/screenshots/275-keyboard.png" width="224" alt="Compose and Instant typing"> |
 
-Screenshots show the packaged 2.7.5 interface with simulated TV data.
+| Personalization | Sleep timer | Connection & battery |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/275-personalization.png" width="224" alt="Layout, appearance and haptic feedback"> | <img src="assets/screenshots/275-sleep.png" width="224" alt="Sleep timer presets and custom time"> | <img src="assets/screenshots/275-diagnostics.png" width="224" alt="Balanced power mode and connection snapshot"> |
+
+Screenshots show the packaged 2.7.5 interface with simulated TV data. The [72-hour hardware study](https://github.com/BjjHero/hero-remote/milestone/1) is planned for milestone 2.8.
 
 ## Connect over Wi-Fi and Bluetooth
 
@@ -104,9 +112,11 @@ Debug builds install as **Hero Remote BT** alongside the stable app. Use **Conne
 4. Check arrows and OK, turn off only the phone's Wi-Fi, then test again. Keep the Bluetooth session open. Switch the TV network using its on-screen keyboard and test navigation again.
 5. Use **Settings → Disconnect** to stop Bluetooth. Use discovery again if the TV's IP changed.
 
-The app lists Classic Bluetooth devices locally. It does not advertise the phone. Hardware validation is pending.
+The app lists Classic Bluetooth devices locally. It does not advertise the phone.
 
-## Stable 1.0.0 screenshots
+<details>
+<summary>Stable 1.0.0 screenshots</summary>
+
 
 | Graphite splash | Remote controls | Numeric keypad |
 | :---: | :---: | :---: |
@@ -116,12 +126,15 @@ The app lists Classic Bluetooth devices locally. It does not advertise the phone
 | :---: | :---: | :---: |
 | [<img src="assets/screenshots/04-discovery.png" width="224" alt="Wi-Fi discovery with a Mi TV Stick in the device list">](assets/screenshots/04-discovery.png) | [<img src="assets/screenshots/05-connection.png" width="224" alt="Connection screen with discovery, manual IP entry, and retry options">](assets/screenshots/05-connection.png) | [<img src="assets/screenshots/06-settings.png" width="224" alt="Settings showing version 1.0.0 and device connection options">](assets/screenshots/06-settings.png) |
 
+</details>
+
 ## Compatibility
 
 | Device or environment | Requirements and validation |
 | --- | --- |
 | Android phone | Android 7.0 or later (API 24+) with a WebView provider based on Chromium 88 or later. Use the latest provider available for your phone. Physical testing covers a limited set of devices. |
 | TV or streaming device | Android TV or Google TV with a working Android TV Remote Service that supports Remote v2. Pairing and remote commands were exercised on a Mi TV Stick during development. |
+| Bluetooth | Android 9+ with HID Device support and a TV that accepts Bluetooth keyboards. First pairing requires TV confirmation. |
 | Local network | Keep the phone and TV on the same home network. Discovery requires Wi-Fi on the phone and multicast DNS reachability. Manual entry can work when multicast is filtered if the TV remains reachable. |
 
 There is one active TV session at a time. Power, volume, media, and number keys depend on the TV, its HDMI setup, and the active app. A sleeping TV may take its remote service offline and require the physical remote to wake it. A TV whose IP address changes may need to be paired again. The browser preview supports UI development. TV control requires the Android app. Infrared, Bluetooth, voice control, widgets, and iOS are outside V1.0.

@@ -1,6 +1,8 @@
-# Hero Remote 2.7 · Mi TV Stick test guide
+# Hero Remote 2.7.5 · Mi TV Stick test guide
 
-Install the test APK over Hero Remote BT 2.5. Keep the existing app data. Check the TV name and saved connections in Settings → My TVs before changing networks. Leave the stick powered and keep the phone's Bluetooth enabled.
+[Milestone 2.8](https://github.com/BjjHero/hero-remote/milestone/1) tracks the planned automation. The hardware run is pending.
+
+Install [Hero Remote BT 2.7.5](https://github.com/BjjHero/hero-remote/releases/download/v2.7.5/Hero-Remote-2.7.5.apk) over a matching BT build or install it alongside the stable Wi-Fi edition. Keep the existing app data. Check the TV name and saved connections in Settings → My TVs before changing networks. Leave the stick powered and keep the phone's Bluetooth enabled.
 
 ## First five minutes
 
